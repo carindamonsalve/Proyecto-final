@@ -1,0 +1,473 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-forest: #4a7c3a;
+    --secondary-forest: #5d9b4a;
+    --sage-green: #a3c585;
+    --warm-beige: #e8dcc0;
+    --cream: #f5f1e8;
+    --earthy-brown: #8b7355;
+    --soft-gold: #d4af37;
+    --deep-teal: #5a8a7a;
+    --dark-green: #2d5016;
+    --accent-orange: #ff6b35;
+    --error-red: #e74c3c;
+    --success-green: #27ae60;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--warm-beige) 100%);
+    color: var(--primary-forest);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(74, 124, 58, 0.1);
+    border: 1px solid rgba(163, 197, 133, 0.3);
+}
+
+h2 {
+    color: var(--primary-forest);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    font-weight: 600;
+    border-bottom: 3px solid var(--sage-green);
+    padding-bottom: 10px;
+}
+
+/* Formulario */
+form {
+    background: var(--cream);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    border: 2px solid var(--sage-green);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+input[type="email"],
+select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--sage-green);
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    color: var(--primary-forest);
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--secondary-forest);
+    box-shadow: 0 0 10px rgba(163, 197, 133, 0.3);
+    transform: translateY(-2px);
+}
+
+input::placeholder,
+select option {
+    color: var(--earthy-brown);
+}
+
+input[readonly] {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+}
+
+button[type="submit"] {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--sage-green), var(--secondary-forest));
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, var(--secondary-forest), var(--primary-forest));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(163, 197, 133, 0.4);
+}
+
+/* Contenedor de tabla para scroll horizontal */
+.table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(74, 124, 58, 0.1);
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    min-width: 1200px;
+    border-collapse: collapse;
+    background: white;
+    border: 2px solid var(--sage-green);
+}
+
+thead th {
+    background: linear-gradient(135deg, var(--sage-green), var(--secondary-forest));
+    color: white;
+    padding: 15px 8px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+tbody td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--sage-green);
+    color: var(--primary-forest);
+    font-size: 12px;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+
+tbody tr:nth-child(even) {
+    background: var(--cream);
+}
+
+tbody tr:hover {
+    background: rgba(163, 197, 133, 0.2);
+    transition: all 0.2s ease;
+}
+
+/* Botones de acción */
+.action-btn {
+    padding: 6px 10px;
+    margin: 2px;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.edit-btn {
+    background: linear-gradient(135deg, var(--soft-gold), #c79f2e);
+    color: white;
+}
+
+.edit-btn:hover {
+    background: var(--earthy-brown);
+    transform: translateY(-1px);
+}
+
+.delete-btn {
+    background: linear-gradient(135deg, var(--error-red), #c0392b);
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #b02a1f;
+    transform: translateY(-1px);
+}
+
+/* Formulario de actualización modal */
+.update-form-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+.update-form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.update-form-container h3 {
+    color: var(--primary-forest);
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid var(--sage-green);
+    padding-bottom: 10px;
+}
+
+.update-form-container form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    margin-bottom: 0;
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+
+.update-form-container input,
+.update-form-container select {
+    margin-bottom: 0;
+}
+
+.update-form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.update-form-buttons button {
+    flex: 1;
+    padding: 12px;
+    font-size: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+button[name="update"] {
+    background: linear-gradient(135deg, var(--sage-green), var(--secondary-forest));
+    color: white;
+    border: none;
+}
+
+button[name="update"]:hover {
+    background: linear-gradient(135deg, var(--secondary-forest), var(--primary-forest));
+    transform: translateY(-2px);
+}
+
+button[type="button"] {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    color: white;
+    border: none;
+}
+
+button[type="button"]:hover {
+    background: #6c7b7d;
+    transform: translateY(-2px);
+}
+
+/* Mensajes de estado */
+.success-message {
+    background: rgba(39, 174, 96, 0.1);
+    color: var(--success-green);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--success-green);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.error-message {
+    background: rgba(231, 76, 60, 0.1);
+    color: var(--error-red);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--error-red);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .container {
+        padding: 20px;
+    }
+    
+    table {
+        min-width: 1000px;
+    }
+    
+    thead th,
+    tbody td {
+        padding: 10px 6px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        margin: 10px;
+    }
+    
+    form {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    table {
+        min-width: 900px;
+        font-size: 10px;
+    }
+    
+    thead th,
+    tbody td {
+        padding: 8px 4px;
+        font-size: 10px;
+    }
+    
+    .action-btn {
+        padding: 4px 6px;
+        font-size: 9px;
+        margin: 1px;
+    }
+    
+    .update-form-container {
+        padding: 20px;
+        margin: 10px;
+        width: 95%;
+    }
+    
+    .update-form-buttons {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        padding: 10px;
+        margin: 5px;
+    }
+    
+    h2 {
+        font-size: 1.2rem;
+    }
+    
+    form {
+        padding: 10px;
+        gap: 10px;
+    }
+    
+    input,
+    select,
+    button {
+        padding: 10px;
+        font-size: 12px;
+    }
+    
+    table {
+        min-width: 800px;
+    }
+    
+    .update-form-container {
+        padding: 15px;
+        margin: 5px;
+        width: 98%;
+    }
+}
+
+/* Estilos adicionales para mejor UX */
+.loading {
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.highlight {
+    background-color: rgba(163, 197, 133, 0.3) !important;
+}
+
+/* Tooltip para campos */
+input:invalid {
+    border-color: var(--error-red);
+}
+
+input:valid {
+    border-color: var(--success-green);
+}
+
+/* Animaciones suaves */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.update-form-overlay {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Mejoras de accesibilidad */
+button:focus,
+input:focus,
+select:focus {
+    outline: 3px solid rgba(163, 197, 133, 0.5);
+    outline-offset: 2px;
+}
+
+/* Print styles */
+@media print {
+    .action-btn,
+    form,
+    .update-form-overlay {
+        display: none !important;
+    }
+    
+    .container {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    table {
+        border: 1px solid #000;
+    }
+    
+    th, td {
+        border: 1px solid #000;
+        padding: 5px;
+    }
+}

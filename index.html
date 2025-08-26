@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="diseño.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="imagens.ico" type="image/ico">
+    <title>Glamour - Glamping de Lujo</title>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <img src="images/imagens.ico" alt="Logo Glamour" class="logo-img">
+                Glamour
+            </div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#alojamientos">Alojamientos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li><a href="admin.php">Login</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <!-- Imagen de fondo del hero se maneja con CSS -->
+        <div class="hero-content">
+            <h1>Glamour</h1>
+            <p>Experimenta el lujo en la naturaleza</p>
+            <a href="#contacto" class="cta-button">Contáctanos</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="nosotros" class="about">
+        <h2 class="section-title">Sobre Nosotros</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>En Glamour, combinamos la belleza natural con el confort moderno para ofrecerte una experiencia única de glamping. Nuestro compromiso es brindarte momentos inolvidables en un entorno privilegiado, donde el lujo se encuentra con la naturaleza.</p>
+                <p>Ubicado en un paisaje espectacular, nuestro glamping ofrece la oportunidad perfecta para desconectar del estrés diario y reconectar contigo mismo y tus seres queridos.</p>
+            </div>
+            <div class="carousel">
+                <div class="carousel-slide active">
+                    <img src="images/paisaje-natural.jpg" alt="Paisaje Natural" class="carousel-image">   
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/atardecer.jpg" alt="Atardecer" class="carousel-image">  
+                </div>
+                <div class="carousel-slide">
+                    <img src="images/experiencia-lujo.jpg" alt="Experiencia de Lujo" class="carousel-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicios" class="services">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🏕️</div>
+                <h3>Alojamiento Premium</h3>
+                <p>Carpas y cabañas totalmente equipadas con todas las comodidades modernas</p>
+            </div>
+            <div class="service-card">  
+                <div class="service-icon">🍽️</div>
+                <h3>Gastronomía Gourmet</h3>
+                <p>Experiencias culinarias únicas con ingredientes locales y frescos</p>
+            </div>
+            <div class="service-card"> 
+                <div class="service-icon">🧘</div>
+                <h3>Spa & Wellness</h3>
+                <p>Tratamientos relajantes y actividades de bienestar en contacto con la naturaleza</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🚴</div>
+                <h3>Actividades Outdoor</h3>
+                <p>Senderismo, ciclismo, observación de aves y mucho más</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">🔥</div>
+                <h3>Noches Temáticas</h3>
+                <p>Disfruta de fogatas, música en vivo y cine al aire libre bajo las estrellas</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📸</div>
+                <h3>Fotografía Profesional</h3>
+                <p>Captura tus momentos con sesiones fotográficas en escenarios naturales</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Accommodations Section -->
+    <section id="alojamientos" class="accommodations">
+        <h2 class="section-title">Alojamientos</h2>
+        <div class="accommodations-grid">
+            <div class="accommodation-card">
+                <div class="accommodation-image">
+                    <img src="images/carpa-deluxe.jpg" alt="Carpa Deluxe" class="accommodation-img">
+                </div>
+                <h3>Carpa Deluxe</h3>
+                <p>Perfecta para parejas, con cama king size, baño privado y terraza con vista panorámica</p>
+                <div class="price">$150.000 / noche</div>
+            </div>
+            <div class="accommodation-card">
+                <div class="accommodation-image">
+                    <img src="images/cabana-familiar.jpg" alt="Cabaña Familiar" class="accommodation-img">
+                </div>
+                <h3>Cabaña Familiar</h3>
+                <p>Ideal para familias, con 2 habitaciones, cocina equipada y área de estar</p>
+                <div class="price">$250.000 / noche</div>
+            </div>
+            <div class="accommodation-card">
+                <div class="accommodation-image">
+                    <img src="images/night-love.jpg" alt="Night Love" class="accommodation-img">
+                </div>
+                <h3>Night Love</h3>
+                <p>Ambiente romántico con iluminación tenue, cama queen size y decoración especial para parejas</p>
+                <div class="price">$300.000 / noche</div>
+            </div>
+            <div class="accommodation-card">
+                <div class="accommodation-image">
+                    <img src="images/suite-glamour.jpg" alt="Suite Glamour" class="accommodation-img">
+                </div>
+                <h3>Suite Glamour</h3>
+                <p>Máximo lujo con jacuzzi privado, minibar y servicio de mayordomo</p>
+                <div class="price">$400.000 / noche</div>
+            </div> 
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contacto" class="contact">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contact-content">
+            <div class="contact-form">
+                <h3>Envíanos un Mensaje</h3>
+                <form action="#" method="post">
+                    <div class="form-group">
+                        <label for="nombre">Nombre</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono">
+                    </div>
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button">Enviar Mensaje</button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <h3>Información de Contacto</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <strong>Dirección</strong><br>
+                        <p>Santa Ana Tercera Etapa</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div>
+                        <strong>Teléfono</strong><br>
+                        <p>+57 3152009041</p>
+                        <p>+57 3145749021</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✉️</div>
+                    <div>
+                        <strong>Email</strong><br>
+                        info@glampingglamour.com
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">⏰</div>
+                    <div>
+                        <strong>Horario</strong><br>
+                        24/7 - Atención personalizada
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Galería de imágenes adicional -->
+        <div class="contact-gallery">
+            <h3>Galería</h3>
+            <div class="gallery-grid">
+                <img src="images/galeria-1.jpg" alt="Vista del glamping" class="gallery-img">
+                <img src="images/galeria-2.jpg" alt="Área común" class="gallery-img">
+                <img src="images/galeria-3.jpg" alt="Actividades" class="gallery-img">
+                <img src="images/galeria-4.jpg" alt="Naturaleza" class="gallery-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Glamping Glamour. Todos los derechos reservados.</p>
+        <p>Diseñado para brindar experiencias únicas en la naturaleza</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
