@@ -1,0 +1,321 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-forest: #4a7c3a;
+    --secondary-forest: #5d9b4a;
+    --sage-green: #a3c585;
+    --warm-beige: #e8dcc0;
+    --cream: #f5f1e8;
+    --earthy-brown: #8b7355;
+    --soft-gold: #d4af37;
+    --deep-teal: #5a8a7a;
+    --dark-green: #2d5016;
+    --accent-orange: #ff6b35;
+    --error-red: #e74c3c;
+    --success-green: #27ae60;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--warm-beige) 100%);
+    color: var(--primary-forest);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(74, 124, 58, 0.1);
+    border: 1px solid rgba(163, 197, 133, 0.3);
+}
+
+h2 {
+    color: var(--primary-forest);
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2rem;
+    font-weight: 600;
+    border-bottom: 3px solid var(--sage-green);
+    padding-bottom: 10px;
+}
+
+/* Formulario */
+form {
+    background: var(--cream);
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 40px;
+    border: 2px solid var(--sage-green);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+input[type="email"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--sage-green);
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    color: var(--primary-forest);
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="date"]:focus,
+input[type="number"]:focus,
+input[type="email"]:focus {
+    outline: none;
+    border-color: var(--secondary-forest);
+    box-shadow: 0 0 10px rgba(163, 197, 133, 0.3);
+    transform: translateY(-2px);
+}
+
+input::placeholder {
+    color: var(--earthy-brown);
+}
+
+button[type="submit"] {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--sage-green), var(--secondary-forest));
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(135deg, var(--secondary-forest), var(--primary-forest));
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(163, 197, 133, 0.4);
+}
+
+/* Tabla */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(74, 124, 58, 0.1);
+    border: 2px solid var(--sage-green);
+    table-layout: auto;
+}
+
+th {
+    background: linear-gradient(135deg, var(--sage-green), var(--secondary-forest));
+    color: white;
+    padding: 15px 10px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--sage-green);
+    color: var(--primary-forest);
+    word-wrap: break-word;
+    max-width: 150px;
+}
+
+tr:nth-child(even) {
+    background: var(--cream);
+}
+
+tr:hover {
+    background: rgba(163, 197, 133, 0.2);
+    transition: all 0.2s ease;
+}
+
+/* Botones de acción */
+button {
+    padding: 8px 12px;
+    margin: 2px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+}
+
+button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Botón eliminar */
+button[onclick*="eliminarEmpleado"] {
+    background: linear-gradient(135deg, var(--error-red), #c0392b);
+    color: white;
+}
+
+button[onclick*="eliminarEmpleado"]:hover {
+    background: #b02a1f;
+}
+
+/* Botón actualizar */
+button[onclick*="mostrarFormularioActualizar"] {
+    background: linear-gradient(135deg, var(--soft-gold), #c79f2e);
+    color: white;
+}
+
+button[onclick*="mostrarFormularioActualizar"]:hover {
+    background: var(--earthy-brown);
+}
+
+/* Formulario de actualización dinámico */
+.update-form-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.update-form-container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.update-form-container h3 {
+    color: var(--primary-forest);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.update-form-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 0;
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+
+.update-form-container input {
+    margin-bottom: 0;
+}
+
+.update-form-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.update-form-buttons button {
+    flex: 1;
+    padding: 12px;
+    font-size: 14px;
+}
+
+button[type="button"] {
+    background: linear-gradient(135deg, #95a5a6, #7f8c8d);
+    color: white;
+}
+
+button[type="button"]:hover {
+    background: #6c7b7d;
+}
+
+/* Mensajes de estado */
+.success-message {
+    background: rgba(39, 174, 96, 0.1);
+    color: var(--success-green);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--success-green);
+    margin-bottom: 20px;
+}
+
+.error-message {
+    background: rgba(231, 76, 60, 0.1);
+    color: var(--error-red);
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid var(--error-red);
+    margin-bottom: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        margin: 10px;
+    }
+    
+    form {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+    
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    table {
+        font-size: 12px;
+    }
+    
+    th, td {
+        padding: 8px 5px;
+    }
+    
+    button {
+        padding: 6px 8px;
+        font-size: 10px;
+        margin: 1px;
+    }
+    
+    .update-form-container {
+        padding: 20px;
+        margin: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .update-form-buttons {
+        flex-direction: column;
+    }
+}
